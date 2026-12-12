@@ -10133,6 +10133,7 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
         <button type="button" class="btn btn-sm" id="btnArchivePdfShare" hidden>카톡으로 보내기</button>
         <button type="button" class="btn btn-sm" id="btnArchivePdfSave" hidden>파일 저장</button>
       </div>
+      <p class="hint archive-review-line" id="archivePdfSizeHint">하루치 PDF는 약 4MB입니다. 기간이 길면 파일이 커져 카톡으로 안 보내질 수 있으니, 그때는 기간을 나눠 받아 주세요.</p>
       <p id="archivePdfStatus" class="archive-pdf-status" role="status"></p>
     </section>
     <div id="archiveStorageBox" class="archive-storage-box">
@@ -26731,6 +26732,32 @@ function buildTbmSplitPlan(eduPlan, riskSrc) {
   return pages;
 }
 
+// TBM 1쪽(tbm-dense)을 인쇄 크기(A4 - 여백 8mm·9mm = 192mm x 281mm)로 그려 실제로 넘치는지 잰다.
+var tbmDenseMeasuring = false;
+function isTbmDenseSheetOverflowing() {
+  if (tbmDenseMeasuring || typeof document === 'undefined' || !document.body) return false;
+  var box = document.createElement('div');
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = 'position:absolute;left:-20000px;top:0;width:192mm;visibility:hidden;pointer-events:none;';
+  var limitEl = document.createElement('div');
+  limitEl.style.cssText = 'height:281mm;';
+  tbmDenseMeasuring = true;
+  try {
+    box.innerHTML = buildTbmPageHtml();
+    box.appendChild(limitEl);
+    document.body.appendChild(box);
+    var sheet = box.querySelector('.doc-sheet');
+    if (!sheet) return false;
+    sheet.style.cssText = 'width:100%;min-height:0;margin:0;padding:0;border:none;box-shadow:none;';
+    return sheet.scrollHeight > limitEl.getBoundingClientRect().height + 0.5;
+  } catch (e) {
+    return false;
+  } finally {
+    tbmDenseMeasuring = false;
+    if (box.parentNode) box.parentNode.removeChild(box);
+  }
+}
+
 function planTbmLayout(eduPlanOpt, riskSrcOpt) {
   var eduSrc = getOutputTbmEduRows();
   var eduPlan = Array.isArray(eduPlanOpt) ? eduPlanOpt : buildTbmEduRowPlan(eduSrc, 7);
@@ -26780,6 +26807,8 @@ function planTbmLayout(eduPlanOpt, riskSrcOpt) {
     }
     lastEst = Math.round(h);
     if (h <= st.maxH) {
+      // 가장 빽빽한 단계는 계산값이 실제보다 작게 나올 수 있어(공종 7개 이상) 인쇄 크기로 실제 높이를 재어 넘치면 2쪽으로 나눔
+      if (st.cls === 'tbm-dense' && isTbmDenseSheetOverflowing()) break;
       return { densityCls: st.cls, splitPages: false, pageCount: 1, estH: lastEst };
     }
   }
@@ -32572,6 +32601,11 @@ function renderArchiveReview(entries) {
 
 var archivePdfJob = null;
 
+function formatArchivePdfSize(bytes) {
+  var mb = (Number(bytes) || 0) / 1048576;
+  return mb < 1 ? '1MB 미만' : '약 ' + Math.round(mb) + 'MB';
+}
+
 function updateArchivePdfControls(message) {
   var job = archivePdfJob;
   var building = !!(job && !job.result);
@@ -32667,7 +32701,7 @@ async function buildArchivePdfBatch() {
     }
     job.result = { blob: blob, filename: filename, file: file, failedText: failedText, count: entries.length };
     if (file) {
-      updateArchivePdfControls('PDF ' + entries.length + '일치를 묶었습니다. 보낼지 저장할지 골라 주세요.' + failedText);
+      updateArchivePdfControls('PDF ' + entries.length + '일치(' + formatArchivePdfSize(blob.size) + ')를 묶었습니다. 보낼지 저장할지 골라 주세요.' + failedText);
     } else {
       saveArchivePdfBatch();
     }
@@ -32703,7 +32737,7 @@ function saveArchivePdfBatch() {
     return;
   }
   archivePdfJob = null;
-  updateArchivePdfControls('PDF ' + result.count + '일치를 묶어 파일 받기를 시작했습니다. 다운로드에서 확인해 주세요.' + result.failedText);
+  updateArchivePdfControls('PDF ' + result.count + '일치(' + formatArchivePdfSize(result.blob.size) + ')를 묶어 파일 받기를 시작했습니다. 다운로드에서 확인해 주세요.' + result.failedText);
 }
 
 async function shareArchivePdfBatch() {
