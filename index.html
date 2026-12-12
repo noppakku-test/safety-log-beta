@@ -10926,6 +10926,8 @@ var APP_OFFICIAL_URL = 'https://noppakku-test.github.io/safety-log-beta/';
 // 95차: 판 표시. 정식판은 'stable'. 게시하기.sh --beta 가 시험판 사본에서만 'beta'로 바꾸고 APP_OFFICIAL_URL도 시험판 주소로 바꾼다.
 var APP_CHANNEL = 'beta';
 var APP_BETA_URL = 'https://noppakku-test.github.io/safety-log-beta/';
+// 98차: 시험판 판 번호(게시하기.sh --beta 가 '월일-시분'으로 채움). 정식판은 빈칸.
+var APP_BETA_BUILD = '1212-2111';
 function isBetaChannel() { return APP_CHANNEL === 'beta'; }
 function channelFileName(name) { return isBetaChannel() ? '[시험판]' + name : name; }
 var BUG_REPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdIdrfhzxoAZdFg3U-sTSv8DN76FzO_i6FFSEdMYI4yh144kw/viewform';
@@ -11369,7 +11371,7 @@ var APP_CHANGELOG = [
     items: [
       '앱 이름을 「노빠꾸 안전일지」로 바꿨습니다. 폰·태블릿에서는 사진 칸에서 [📷 바로 찍기]로 카메라를 바로 열 수 있습니다.',
       '「오늘 작업 조건」(비·눈·강풍·야간·폭염·한파)을 고르면 TBM 일지에 위험과 대책이 한 줄씩 들어갑니다. 사진대지 사진 귀퉁이에 날짜와 공종이 찍힙니다.',
-      '지난 7일 동안 빠진 날과 서명이 빈 날을 알려 주고, 보관함에서 기간을 골라 날짜별 PDF를 한 묶음(ZIP)으로 받을 수 있습니다.'
+      '지난 7일 동안 빠진 날과 서명이 빈 날을 알려 주고, 보관함에서 기간을 골라 날짜별 PDF를 한 묶음(ZIP)으로 받을 수 있습니다. 폰 PDF 맨 아래 표 줄이 잘리던 것도 고쳤습니다.'
     ]
   },
   {
@@ -42749,7 +42751,12 @@ function shouldShowUnofficialBanner(href) {
 
 function renderUnofficialBanner(href) {
   var betaEl = document.getElementById('betaChannelBanner');
-  if (betaEl) betaEl.hidden = !isBetaChannel();
+  if (betaEl) {
+    betaEl.hidden = !isBetaChannel();
+    if (isBetaChannel() && APP_BETA_BUILD && betaEl.textContent.indexOf(' · 판 ') === -1) {
+      betaEl.textContent += ' · 판 ' + APP_BETA_BUILD;
+    }
+  }
   var el = document.getElementById('unofficialOriginBanner');
   if (!el) return;
   if (!shouldShowUnofficialBanner(href)) {
