@@ -47509,11 +47509,12 @@ function buildPhonePdfFile(options) {
       var sheetXhtml = phonePdfSerializeSheetToXhtml(sheetEl);
 
       if (sheetCssH <= pageContentCssH + PHONE_PDF_SLICE_TOLERANCE_PX) {
-        var drawH1 = Math.min(PHONE_PDF_CONTENT_H_PX, Math.max(1, Math.round(sheetCssH * scale)));
+        // 97차: 서류 높이만큼만 그리면 맨 아래 표 밑줄이 잘려(그림 변환 때 줄 높이가 조금 달라짐) A4 한 쪽 높이 전체를 그림
+        var drawH1 = PHONE_PDF_CONTENT_H_PX;
         tasks.push({
           label: docKind + '#' + (sIdx + 1),
           sheetXhtml: sheetXhtml,
-          sliceCssH: sheetCssH,
+          sliceCssH: Math.max(sheetCssH, pageContentCssH),
           offsetCssY: 0,
           drawW: PHONE_PDF_CONTENT_W_PX,
           drawH: drawH1
@@ -47524,8 +47525,8 @@ function buildPhonePdfFile(options) {
           var offsetY = p * pageContentCssH;
           var remH = sheetCssH - offsetY;
           if (p > 0 && remH <= PHONE_PDF_SLICE_TOLERANCE_PX) break;
-          var thisSliceH = Math.min(pageContentCssH, remH);
-          var drawHp = Math.min(PHONE_PDF_CONTENT_H_PX, Math.max(1, Math.round(thisSliceH * scale)));
+          var thisSliceH = pageContentCssH;
+          var drawHp = PHONE_PDF_CONTENT_H_PX;
           tasks.push({
             label: docKind + '#' + (sIdx + 1) + '-' + (p + 1),
             sheetXhtml: sheetXhtml,
