@@ -6179,15 +6179,18 @@ html[data-theme="console2001"] .mobile-bottom-bar {
 .easy-worker-more-btn { min-width: 40px; min-height: 36px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--canvas); color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; }
 select.gender-seg-src { display: none !important; }
 .gender-seg { flex: 0 0 auto; }
-.person-inline-row:has(> .gender-seg) { grid-template-columns: 1fr 1fr auto; }
-@media (max-width: 560px) { .person-inline-row:has(> .gender-seg) { grid-template-columns: 1fr auto; } }
+.person-inline-row.has-gender-seg { grid-template-columns: 1fr 1fr auto; }
+@media (max-width: 560px) {
+  .person-inline-row.has-gender-seg { grid-template-columns: 1fr auto; }
+  .person-inline-row.has-gender-seg > input:first-child { grid-column: 1 / -1; }
+}
 .gender-seg .gender-seg-btn { min-width: 52px; min-height: 44px; font-size: 16px; }
 /* 99차: ③에서 채우러 갔을 때 돌아가기 버튼 */
 .output-return-bar { position: fixed; right: 20px; bottom: 20px; z-index: 190; }
 .output-return-bar .btn { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22); font-size: 15px; font-weight: 800; padding: 12px 18px; }
 .output-return-bar[hidden] { display: none !important; }
-@media (min-width: 1240px) {
-  body:has(.today-summary-aside:not([hidden])) .output-return-bar { right: 340px; }
+@media (min-width: 769px) {
+  .output-return-bar { left: 50%; right: auto; transform: translateX(-50%); }
 }
 @media (max-width: 768px) {
   body.has-output-return { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
@@ -9165,7 +9168,7 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
 
       <div class="easy-field">
         <label for="easyMyName">내 정보 (작성자 · 현장대리인) <span class="easy-req-badge">이름 필수</span></label>
-        <div class="person-inline-row">
+        <div class="person-inline-row has-gender-seg">
           <input type="text" id="easyMyCompany" placeholder="소속 (예: ○○건설)">
           <input type="text" id="easyMyName" placeholder="이름 (예: 홍길동)">
           <select id="easyMyGender" class="gender-seg-src" aria-label="작성자 성별" tabindex="-1">
@@ -9181,7 +9184,7 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
 
       <div class="easy-field">
         <label for="easyReviewerName">감리자(검토자) 정보 <span class="easy-opt-badge">서류에 필요 · 나중에 넣어도 됨</span></label>
-        <div class="person-inline-row">
+        <div class="person-inline-row has-gender-seg">
           <input type="text" id="easyReviewerCompany" placeholder="소속 (예: ○○감리단)">
           <input type="text" id="easyReviewerName" placeholder="이름 (예: 김감리)">
           <select id="easyReviewerGender" class="gender-seg-src" aria-label="감리자 성별" tabindex="-1">
@@ -9245,7 +9248,7 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
       </div>
       <div class="easy-field">
         <label for="easyAppr0Name">담당 결재자 정보 <span class="easy-opt-badge">선택</span></label>
-        <div class="person-inline-row" style="margin-bottom:8px;">
+        <div class="person-inline-row has-gender-seg" style="margin-bottom:8px;">
           <input type="text" id="easyAppr0Company" placeholder="소속 (예: ○○건설)">
           <input type="text" id="easyAppr0Name" placeholder="이름 (예: 김담당)">
           <select id="easyAppr0Gender" class="gender-seg-src" aria-label="담당 결재자 성별" tabindex="-1">
@@ -9377,14 +9380,14 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
           <div class="roster-scope-options" role="radiogroup" aria-label="참석 서명 받을 사람">
             <button type="button" class="roster-scope-btn is-active" data-roster-sign-scope="edu" role="radio" aria-checked="true">
               <span>① 교육한 공종만</span>
-              <span class="roster-scope-btn-sub">기본값 · 공정별 교육 공종만</span>
+              <span class="roster-scope-btn-sub">기본값 · '오늘 안전교육 함' 공종만</span>
             </button>
             <button type="button" class="roster-scope-btn" data-roster-sign-scope="all" role="radio" aria-checked="false">
               <span>② 그날 일한 근로자 전원</span>
               <span class="roster-scope-btn-sub">TBM 참석 서명 · 교육 없어도 출력</span>
             </button>
           </div>
-          <p class="roster-scope-desc" id="easyRosterSignScopeDesc">기본값: 공정별 안전교육을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.</p>
+          <p class="roster-scope-desc" id="easyRosterSignScopeDesc">기본값: ① 작업에서 '오늘 안전교육 함'을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.</p>
         </div>
       </div>
       <div style="margin-top:4px;">
@@ -9505,7 +9508,7 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
 
       <div class="field" style="margin-top:4px;">
         <label for="cfgAuthor">내 정보 · 계획서 작성자 (소속 · 이름 · 성별)</label>
-        <div class="person-inline-row">
+        <div class="person-inline-row has-gender-seg">
           <input type="text" id="cfgAuthorCompany" placeholder="소속 (예: ○○건설)">
           <input type="text" id="cfgAuthor" placeholder="이름 (예: 홍길동)">
           <select id="cfgAuthorGender" class="gender-seg-src" aria-label="작성자 성별" tabindex="-1">
@@ -9572,7 +9575,7 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
       <h2 class="card-title">② 감리자(검토자) 정보 · 서명 등록</h2>
       <div class="field">
         <label for="cfgReviewer">계획서 검토자 (소속 · 이름 · 성별) <span class="easy-opt-badge">서류에 필요 · 나중에 넣어도 됨</span></label>
-        <div class="person-inline-row">
+        <div class="person-inline-row has-gender-seg">
           <input type="text" id="cfgReviewerCompany" placeholder="소속 (예: ○○감리단)">
           <input type="text" id="cfgReviewer" placeholder="이름 (예: 김감리)">
           <select id="cfgReviewerGender" class="gender-seg-src" aria-label="검토자 성별" tabindex="-1">
@@ -9818,14 +9821,14 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .work-cond-detail-basis {
         <div class="roster-scope-options" role="radiogroup" aria-label="참석 서명 받을 사람">
           <button type="button" class="roster-scope-btn is-active" data-roster-sign-scope="edu" role="radio" aria-checked="true">
             <span>① 교육한 공종만</span>
-            <span class="roster-scope-btn-sub">기본값 · 공정별 교육 공종만</span>
+            <span class="roster-scope-btn-sub">기본값 · '오늘 안전교육 함' 공종만</span>
           </button>
           <button type="button" class="roster-scope-btn" data-roster-sign-scope="all" role="radio" aria-checked="false">
             <span>② 그날 일한 근로자 전원</span>
             <span class="roster-scope-btn-sub">TBM 참석 서명 · 교육 없어도 출력</span>
           </button>
         </div>
-        <p class="roster-scope-desc" id="detailRosterSignScopeDesc">기본값: 공정별 안전교육을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.</p>
+        <p class="roster-scope-desc" id="detailRosterSignScopeDesc">기본값: ① 작업에서 '오늘 안전교육 함'을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.</p>
       </div>
     </div>
 
@@ -11031,7 +11034,7 @@ var APP_OFFICIAL_URL = 'https://noppakku-test.github.io/safety-log-beta/';
 var APP_CHANNEL = 'beta';
 var APP_BETA_URL = 'https://noppakku-test.github.io/safety-log-beta/';
 // 98차: 시험판 판 번호(게시하기.sh --beta 가 '월일-시분'으로 채움). 정식판은 빈칸.
-var APP_BETA_BUILD = '1213-1814';
+var APP_BETA_BUILD = '1213-1906';
 function isBetaChannel() { return APP_CHANNEL === 'beta'; }
 function channelFileName(name) { return isBetaChannel() ? '[시험판]' + name : name; }
 var BUG_REPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdIdrfhzxoAZdFg3U-sTSv8DN76FzO_i6FFSEdMYI4yh144kw/viewform';
@@ -19087,7 +19090,7 @@ function syncRosterSignScopeUI() {
   });
   var descText = isAll
     ? 'TBM 참석 서명: 교육이 없는 공종을 포함해 오늘 일한 근로자 전원이 참석자 명단과 서명 대상에 들어갑니다.'
-    : '기본값: 공정별 안전교육을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.';
+    : '기본값: ① 작업에서 \'오늘 안전교육 함\'을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.';
   ['easyRosterSignScopeDesc', 'detailRosterSignScopeDesc'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.textContent = descText;
@@ -19121,6 +19124,7 @@ function applyRosterSignScopeChange(next) {
   syncAutoRosterEduTitleIfLinked();
   syncRosterSignScopeUI();
   renderWorkers();
+  if (typeof renderDetailManagerSignList === 'function') renderDetailManagerSignList();
   if (typeof renderEasyStep3 === 'function') renderEasyStep3();
   if (typeof renderEasyStep4 === 'function') renderEasyStep4();
   if (typeof renderEasyProgressBar === 'function') renderEasyProgressBar();
@@ -19600,7 +19604,7 @@ function enableCardEducation(cardOrIdOrIdx) {
   if (typeof syncAllAutoFieldsForEasy === 'function') syncAllAutoFieldsForEasy();
   renderAllInputs();
   scheduleSave();
-  showAppToast('\'' + getCardTradeLabel(card) + '\' 공정별 교육을 켰습니다. 이제 근로자 서명을 받을 수 있습니다.');
+  showAppToast('\'' + getCardTradeLabel(card) + '\' 오늘 안전교육 함을 켰습니다. 이제 근로자 서명을 받을 수 있습니다.');
   return true;
 }
 
@@ -19764,7 +19768,7 @@ function renderReviewerSignBox() {
     '</div>' +
     '<div class="btn-row">' +
       (!revName
-        ? '<span class="hint" style="color:#9a5b00;font-weight:700;">이름 필요</span><button type="button" class="btn btn-sm" data-goto="1">⚙ 현장·서명 설정</button>'
+        ? '<span class="hint" style="color:#9a5b00;font-weight:700;">이름 필요</span><button type="button" class="btn btn-sm" data-jump-reviewer-name="1">감리자 이름 넣기 →</button>'
         : ((rs.needsResign ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '<span class="hint">미서명</span>') +
           (rs.selfMissingStamp ? '<button type="button" class="btn btn-sm" data-goto="1">⚙ 현장·서명 설정</button>' : ''))) +
       '<button type="button" class="btn btn-sm" data-reviewer-sign="1">검토자 화면 서명</button>' +
@@ -20753,7 +20757,11 @@ function applySwitchStepNow(stepNum, subTab) {
 
 function switchStep(stepNum, subTab) {
   if (saveTimer || hasPendingSave || inFlightSavePromise) {
+    var swUidD = ensureDailyUid(state.daily);
+    var swModeD = uiMode;
     return flushPendingSave().then(function() {
+      if (ensureDailyUid(state.daily) !== swUidD) return;
+      if (swModeD === 'detail' && uiMode !== 'detail') return; // 상세 화면에서 누른 뒤 쉬운으로 바꿨으면 옮기지 않음
       applySwitchStepNow(stepNum, subTab);
     });
   }
@@ -20900,13 +20908,17 @@ function renderApprovals() {
         '</div>' +
         '<div class="field" style="margin-bottom:0;">' +
           '<label>소속 · 이름 · 성별 (선택)</label>' +
-          '<div class="person-inline-row">' +
+          '<div class="person-inline-row has-gender-seg">' +
             '<input type="text" data-appr-company="' + idx + '" value="' + escHtml(item.company || '') + '" placeholder="소속">' +
             '<input type="text" data-appr-name="' + idx + '" value="' + escHtml(item.name || '') + '" placeholder="예) 이호연">' +
-            '<select data-appr-gender="' + idx + '" aria-label="결재자 성별">' +
+            '<select data-appr-gender="' + idx + '" class="gender-seg-src" aria-label="결재자 성별" tabindex="-1">' +
               '<option value="남"' + (apprGenderVal !== '여' ? ' selected' : '') + '>남</option>' +
               '<option value="여"' + (apprGenderVal === '여' ? ' selected' : '') + '>여</option>' +
             '</select>' +
+            '<span class="seg-group gender-seg" data-gender-sel="[data-appr-gender=&quot;' + idx + '&quot;]" role="group" aria-label="결재자 성별">' +
+              '<button type="button" class="seg-btn gender-seg-btn' + (apprGenderVal !== '여' ? ' active' : '') + '" data-gv="남">남</button>' +
+              '<button type="button" class="seg-btn gender-seg-btn' + (apprGenderVal === '여' ? ' active' : '') + '" data-gv="여">여</button>' +
+            '</span>' +
           '</div>' +
         '</div>' +
         '<div class="btn-row" style="justify-content:space-between;">' +
@@ -21642,7 +21654,7 @@ function buildAdminMsdsClassInnerHtml(mode) {
       '<h2 class="' + (isEasy ? 'easy-card-title' : 'card-title') + '" style="margin:0;">[관리자] MSDS 공종 분류</h2>' +
       '<button type="button" class="btn btn-sm" data-msds-class-reset="1">기본값으로 되돌리기</button>' +
     '</div>' +
-    '<p class="' + (isEasy ? 'easy-card-desc' : 'card-desc') + '" style="margin-bottom:6px;">공종별로 화학물질(MSDS) 교육 자동 켜짐과 화면 안내 방식을 정합니다. \'대상\'은 처음 시작을 켤 때 자동으로 켜지고, \'가끔\'·\'안 씀\'은 자동으로 켜지지 않습니다.</p>' +
+    '<p class="' + (isEasy ? 'easy-card-desc' : 'card-desc') + '" style="margin-bottom:6px;">공종별로 화학물질(MSDS) 교육 자동 켜짐과 화면 안내 방식을 정합니다. \'대상\'은 \'오늘 안전교육 함\'을 켤 때 자동으로 켜지고, \'가끔\'·\'안 씀\'은 자동으로 켜지지 않습니다.</p>' +
     '<table class="admin-msds-class-table">' +
       '<thead><tr><th>공종</th><th>분류 (대상 · 가끔 · 안 씀)</th></tr></thead>' +
       '<tbody>' + rowsHtml + '</tbody>' +
@@ -23131,8 +23143,11 @@ function renderWorkConditionsSection() {
     var det = pair[1] ? pair[1].querySelector('details.work-cond-more') : null;
     if (!det) return;
     if (workCondMoreOpenState[pair[0]]) det.open = true;
+    var detUid = wcUid;
     det.addEventListener('toggle', function() {
-      if (workCondMoreOpenState.uid === ensureDailyUid(state.daily)) workCondMoreOpenState[pair[0]] = det.open;
+      if (!det.isConnected) return;
+      if (detUid !== ensureDailyUid(state.daily) || workCondMoreOpenState.uid !== detUid) return;
+      workCondMoreOpenState[pair[0]] = det.open;
     });
   });
 
@@ -24561,7 +24576,7 @@ function startBatchSignFlow() {
     }
     showAppAlert(isRosterAllWorkersMode()
       ? '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 참석 근로자를 먼저 입력해 주세요.'
-      : '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 공정별 교육을 실시하는 공종의 근로자를 먼저 입력해 주세요.');
+      : '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 ① 작업에서 \'오늘 안전교육 함\'을 켠 공종의 근로자를 먼저 입력해 주세요.');
     return;
   }
   if (revSkippedNoName) {
@@ -28321,7 +28336,7 @@ function renderOutputReturnBar() {
       outputReturnState = null;
     }
   }
-  var show = !!outputReturnState && (cur === 2 || cur === 3);
+  var show = !!outputReturnState && (cur === 2 || cur === 3 || (cur === 1 && !isEasySetupComplete()));
   if (bar) bar.hidden = !show;
   if (document.body) document.body.classList.toggle('has-output-return', show);
 }
@@ -33560,6 +33575,24 @@ function setupAppDialogExtras(opts) {
   }
 }
 
+// 99차: 화면 안 확인창이 열려 있는 동안 Tab·Shift+Tab은 창 안에서만 돎
+(function bindAppDialogFocusTrap() {
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Tab') return;
+    var modal = document.getElementById('appDialogModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    var box = modal.querySelector('.modal-box') || modal;
+    var items = Array.from(box.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function(el) {
+      return !el.disabled && el.offsetParent !== null;
+    });
+    if (items.length === 0) return;
+    var first = items[0], last = items[items.length - 1];
+    var act = document.activeElement;
+    if (e.shiftKey && (act === first || !box.contains(act))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (act === last || !box.contains(act))) { e.preventDefault(); first.focus(); }
+  }, true);
+})();
+
 function showAppAlert(message, options) {
   var opts = options || {};
   return new Promise(function(resolve) {
@@ -33580,9 +33613,12 @@ function showAppAlert(message, options) {
     document.getElementById('appDialogModal').classList.add('open');
     setTimeout(function() {
       var copyTa = document.getElementById('appDialogCopyTextarea');
+      var firstItem = opts.focusFirstItem ? document.querySelector('#appDialogList button') : null;
       if (copyTa) {
         copyTa.focus();
         try { copyTa.select(); } catch (e) {}
+      } else if (firstItem) {
+        firstItem.focus();
       } else {
         okBtn.focus();
       }
@@ -38287,12 +38323,12 @@ function getStepTabChecklistSummary(chk) {
   };
 }
 
-var tabReachState = { uid: '', easy: {}, detail: {} };
+var tabReachState = { uid: '', steps: {} };
 // 99차: 단계 이동이 실제로 일어날 때만 그 모드의 단계를 '열어 봄'으로 기록
 function markTabVisited(mode, stepNum) {
   var uid = ensureDailyUid(state.daily);
-  if (tabReachState.uid !== uid) tabReachState = { uid: uid, easy: {}, detail: {} };
-  if (mode === 'easy' || mode === 'detail') tabReachState[mode][Number(stepNum) || 0] = true;
+  if (tabReachState.uid !== uid) tabReachState = { uid: uid, steps: {} };
+  tabReachState.steps[Number(stepNum) || 0] = true;
 }
 function buildTabInnerHtml(label, info) {
   if (!info) return '<span class="tab-label">' + escHtml(label) + '</span>';
@@ -38388,9 +38424,9 @@ function renderStepTabsAndSettingsUI(chk, summary) {
 
   // 99차: '· N 남음'은 지금 단계와 지나온 단계에만 (같은 일지 기준, 아직 안 간 단계는 이름만 · ✓는 그대로)
   var reachUid = ensureDailyUid(state.daily);
-  if (tabReachState.uid !== reachUid) tabReachState = { uid: reachUid, easy: {}, detail: {} };
-  var tabInfoFor = function(info, stepNum, visited) {
-    if (!info || stepNum === 1 || visited[stepNum] || info.ok) return info;
+  if (tabReachState.uid !== reachUid) tabReachState = { uid: reachUid, steps: {} };
+  var tabInfoFor = function(info, stepNum, curStep) {
+    if (!info || stepNum === 1 || stepNum === curStep || tabReachState.steps[stepNum] || info.ok) return info;
     return null;
   };
 
@@ -38398,7 +38434,7 @@ function renderStepTabsAndSettingsUI(chk, summary) {
   [1, 2, 3, 4].forEach(function(stepNum) {
     var eTab = document.getElementById('easyTab' + stepNum);
     if (eTab) {
-      var eInfo = tabInfoFor(summary.easy[stepNum], stepNum, tabReachState.easy);
+      var eInfo = tabInfoFor(summary.easy[stepNum], stepNum, currentEasyStep);
       eTab.innerHTML = buildTabInnerHtml(EASY_TAB_LABELS[stepNum], eInfo);
       eTab.title = (eInfo && eInfo.entries && eInfo.entries.length > 0)
         ? eInfo.entries.map(function(e) { return e.text; }).join(' · ')
@@ -38408,7 +38444,7 @@ function renderStepTabsAndSettingsUI(chk, summary) {
     }
     var dTab = document.getElementById('detailTab' + stepNum);
     if (dTab) {
-      var dInfo = tabInfoFor(summary.detail[stepNum] || null, stepNum, tabReachState.detail);
+      var dInfo = tabInfoFor(summary.detail[stepNum] || null, stepNum, currentStep);
       dTab.innerHTML = buildTabInnerHtml(DETAIL_TAB_LABELS[stepNum], dInfo);
       dTab.title = (dInfo && dInfo.entries && dInfo.entries.length > 0)
         ? dInfo.entries.map(function(e) { return e.text; }).join(' · ')
@@ -38630,7 +38666,7 @@ function renderYesterdayCarriedBanners() {
   var show = !!(yesterdayCarriedBannerState && yesterdayCarriedBannerState.visible && yesterdayCarriedBannerState.dailyUid === curUid);
   var msg = yesterdayCarriedBannerState.includeSigsPhotos
     ? '어제 공종·명단(서명·사진 포함)을 가져왔습니다. 바뀐 게 있으면 ① 작업에서 고칠 수 있습니다.'
-    : '어제 공종·명단을 가져왔습니다. 바뀐 게 있으면 ① 작업에서 고칠 수 있습니다.';
+    : '어제 공종·명단을 가져왔습니다. 바뀐 게 있으면 ① 작업에서 고칠 수 있습니다. 오늘 안전교육이 있으면 ① 작업에서 \'오늘 안전교육 함\'을 켜세요(켜야 근로자 서명을 받습니다).';
   ['easy', 'detail'].forEach(function(m) {
     var bar = document.getElementById(m === 'easy' ? 'easyYesterdayNoticeBar' : 'detailYesterdayNoticeBar');
     var txt = document.getElementById(m === 'easy' ? 'easyYesterdayNoticeText' : 'detailYesterdayNoticeText');
@@ -38647,13 +38683,21 @@ function buildPreOutputChecklistModel(chk) {
   var items = [];
   // 99차 검수: 기본 정보(현장명·내 이름·날짜)가 비면 맨 앞에 보여 주고 [첫 번째부터 채우기]도 여기로
   if (!c.siteOk || !c.myNameOk || !c.dateOk) {
-    var basicCnt = (c.siteOk ? 0 : 1) + (c.myNameOk ? 0 : 1) + (c.dateOk ? 0 : 1);
+    var basicNames = [];
+    if (!c.siteOk) basicNames.push('현장명');
+    if (!c.myNameOk) basicNames.push('내 이름');
+    if (!c.dateOk) basicNames.push('날짜');
+    // 지난 일지는 그날 저장된 기본정보로 판단하므로, 지금 설정을 고쳐도 바뀌지 않음 → 현장명·내 이름은 이동 버튼 없이 안내만
+    var lockedPast = !!(state.daily && state.daily._snapshotLocked && state.daily.configSnapshot);
+    var onlyCfgMissing = c.dateOk && (!c.siteOk || !c.myNameOk);
     items.push({
       key: 'basic',
       label: '기본 정보',
       ok: false,
-      statusText: basicCnt + ' 남음',
-      jump: !c.siteOk
+      statusText: basicNames.join('·') + (lockedPast && onlyCfgMissing ? ' 없음 (그날 저장된 정보)' : ' 남음'),
+      jump: (lockedPast && onlyCfgMissing) ? null : (!c.dateOk && lockedPast)
+        ? { easyStep: 2, easyTarget: '#easyWorkDate', detailStep: 2, detailTarget: '#workDate' }
+        : !c.siteOk
         ? { easyStep: 1, easyTarget: '#easySiteName', detailStep: 1, detailTarget: '#cfgSiteName' }
         : (!c.myNameOk
           ? { easyStep: 1, easyTarget: '#easyMyName', detailStep: 1, detailTarget: '#cfgAuthor' }
@@ -38794,9 +38838,9 @@ function renderPreOutputChecklists(chk) {
   var allReady = !!c.allFilled;
   var badgeHtml = allReady
     ? '<span class="pre-output-check-badge is-ok">✓ 모두 준비 완료</span>'
-    : '<span class="pre-output-check-badge is-todo">' + Math.max(1, todoCnt) + '항목 남음</span>';
+    : '<span class="pre-output-check-badge is-todo">' + Math.max(1, todoCnt) + '가지 남음</span>';
   var firstTodoIdx = -1;
-  items.some(function(it, i) { if (!it.ok) { firstTodoIdx = i; return true; } return false; });
+  items.some(function(it, i) { if (!it.ok && it.jump) { firstTodoIdx = i; return true; } return false; });
   var doneLabels = items.filter(function(it) { return it.ok; }).map(function(it) { return it.label; });
   var innerHtml =
     '<div class="pre-output-check-head">' +
@@ -38816,7 +38860,7 @@ function renderPreOutputChecklists(chk) {
             '<span class="pre-output-row-label">' + escHtml(it.label) + '</span>' +
             '<span class="pre-output-row-status ' + (it.ok ? 'is-ok' : 'is-todo') + '">' + escHtml(it.statusText) + '</span>' +
           '</div>' +
-          (it.ok ? '' : '<button type="button" class="btn btn-sm pre-output-go-btn" data-precheck-idx="' + idx + '">채우러 가기</button>') +
+          ((it.ok || !it.jump) ? '' : '<button type="button" class="btn btn-sm pre-output-go-btn" data-precheck-idx="' + idx + '">채우러 가기</button>') +
         '</div>';
       }).join('') +
     '</div>' +
@@ -38852,8 +38896,8 @@ function renderPreOutputChecklists(chk) {
 
 // 99차: 처음 설정 성별 큰 버튼 ↔ 숨은 고르기 상자 맞추기
 function syncGenderSegs() {
-  document.querySelectorAll('.gender-seg[data-gender-for]').forEach(function(seg) {
-    var sel = document.getElementById(seg.getAttribute('data-gender-for'));
+  document.querySelectorAll('.gender-seg[data-gender-for], .gender-seg[data-gender-sel]').forEach(function(seg) {
+    var sel = seg.hasAttribute('data-gender-for') ? document.getElementById(seg.getAttribute('data-gender-for')) : document.querySelector(seg.getAttribute('data-gender-sel'));
     var v = (sel && sel.value === '여') ? '여' : '남';
     seg.querySelectorAll('.gender-seg-btn').forEach(function(b) {
       var on = b.getAttribute('data-gv') === v;
@@ -39412,7 +39456,7 @@ function continueFromLatestArchiveForToday(expectedSrcDate) {
     }
     if (expectedSrcDate && latestRec.date !== expectedSrcDate) {
       renderEasyQuickStartBox();
-      showAppAlert('버튼에 보인 날짜(' + expectedSrcDate + ')와 가장 최근 일지 날짜(' + latestRec.date + ')가 달라졌습니다.\n안내를 새로 고쳤으니 날짜를 확인하고 다시 눌러 주세요.', { title: '날짜가 바뀌었습니다' });
+      showAppAlert('버튼에 보인 날짜(' + formatQuickStartDateKor(expectedSrcDate) + ')와 가장 최근 일지 날짜(' + formatQuickStartDateKor(latestRec.date) + ')가 달라졌습니다.\n안내를 새로 고쳤으니 날짜를 확인하고 다시 눌러 주세요.', { title: '날짜가 바뀌었습니다' });
       return false;
     }
     var srcDate = latestRec.date;
@@ -40721,7 +40765,7 @@ function renderEasyStep3() {
     } else {
       revRightHtml =
         (!revName
-          ? '<span class="hint" style="color:#9a5b00;font-weight:700;">이름 먼저 입력</span>'
+          ? '<span class="hint" style="color:#9a5b00;font-weight:700;">이름 먼저 입력</span><button type="button" class="btn btn-sm" data-jump-reviewer-name="1">감리자 이름 넣기 →</button>'
           : (rsEasyRev.needsResign
             ? '<span class="sig-resign-badge">다시 서명 필요</span>'
             : (rsEasyRev.selfMissingStamp ? '<span class="hint">미서명 (내 도장 없음)</span>' : '<span class="hint">미서명</span>'))) +
@@ -40990,7 +41034,12 @@ function applySwitchEasyStepNow(stepNum) {
 
 function switchEasyStep(stepNum) {
   if (saveTimer || hasPendingSave || inFlightSavePromise) {
+    var swUidE = ensureDailyUid(state.daily);
+    var swModeE = uiMode;
     return flushPendingSave().then(function() {
+      // 99차: 저장을 기다리는 사이 다른 일지·다른 모드로 바뀌었으면 옮기지 않음
+      if (ensureDailyUid(state.daily) !== swUidE) return;
+      if (swModeE === 'easy' && uiMode !== 'easy') return; // 쉬운 화면에서 누른 뒤 상세로 바꿨으면 옮기지 않음
       applySwitchEasyStepNow(stepNum);
     });
   }
@@ -42093,11 +42142,12 @@ function bindEasyEvents() {
   });
 
   // 99차: 처음 설정 성별 큰 버튼
-  document.querySelectorAll('.gender-seg[data-gender-for]').forEach(function(seg) {
-    seg.addEventListener('click', function(e) {
-      var b = e.target.closest('.gender-seg-btn');
-      if (!b) return;
-      var sel = document.getElementById(seg.getAttribute('data-gender-for'));
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest('.gender-seg[data-gender-for] .gender-seg-btn, .gender-seg[data-gender-sel] .gender-seg-btn');
+    if (!b) return;
+    (function() {
+      var seg = b.closest('.gender-seg');
+      var sel = seg.hasAttribute('data-gender-for') ? document.getElementById(seg.getAttribute('data-gender-for')) : document.querySelector(seg.getAttribute('data-gender-sel'));
       if (!sel) return;
       var v = b.getAttribute('data-gv') === '여' ? '여' : '남';
       if (sel.value !== v) {
@@ -42105,9 +42155,15 @@ function bindEasyEvents() {
         sel.dispatchEvent(new Event('change', { bubbles: true }));
       }
       syncGenderSegs();
-    });
+    })();
   });
   syncGenderSegs();
+
+  // 99차: ② 검토자 칸 [감리자 이름 넣기 →] (쉬운·상세)
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('[data-jump-reviewer-name]')) return;
+    jumpToMissingEntry({ easyStep: 1, easyTarget: '#easyReviewerName', detailStep: 1, detailTarget: '#cfgReviewer' });
+  });
 
   // 99차: [← ③ 점검·받기로 돌아가기]
   var outReturnBtn = document.getElementById('btnOutputReturn');
@@ -42633,23 +42689,26 @@ function bindEasyEvents() {
           if (hiddenBtn) hiddenBtn.click();
         };
       };
-      setTimeout(function() {
-        var firstItem = document.querySelector('#appDialogList button');
-        if (firstItem) { try { firstItem.focus(); } catch (err) {} }
-      }, 30);
+      var wmFocusBack = function() {
+        if (ensureDailyUid(state.daily) !== wmUid) return;
+        var nowIdx = (state.daily.workers || []).findIndex(function(w) { return w && (w.id || '') === wmId; });
+        if (nowIdx < 0) return;
+        var back = document.querySelector('#easyWorkerGroups [data-easy-w-more="' + nowIdx + '"]');
+        if (back) { try { back.focus(); } catch (err) {} }
+      };
       showAppAlert(wmName + ' 님을 어떻게 할까요?', {
         title: '근로자 고치기',
         okText: '닫기',
         okClass: 'btn',
+        focusFirstItem: true,
         items: [
-          { label: '성별 바꾸기 (지금 ' + wmGen + ' → ' + (wmGen === '여' ? '남' : '여') + ')', goText: '', onClick: wmRun('data-easy-w-gender') },
+          { label: '성별 바꾸기 (지금 ' + wmGen + ' → ' + (wmGen === '여' ? '남' : '여') + ')', goText: '', onClick: function() { wmRun('data-easy-w-gender')(); setTimeout(wmFocusBack, 0); } },
           { label: '이름 고치기', goText: '', onClick: wmRun('data-easy-w-edit') },
           { label: '명단에서 빼기', goText: '', onClick: wmRun('data-easy-w-del') }
         ]
       }).then(function(closedByOk) {
         if (closedByOk === false) return;
-        var back = document.querySelector('#easyWorkerGroups [data-easy-w-more="' + wmIdx + '"]');
-        if (back && ensureDailyUid(state.daily) === wmUid) { try { back.focus(); } catch (err) {} }
+        wmFocusBack();
       });
       return;
     }
@@ -43018,7 +43077,17 @@ function bindHeaderMenuEvents() {
   });
   if (moreWrap) {
     moreWrap.addEventListener('focusout', function(e) {
-      if (moreWrap.classList.contains('is-open') && e.relatedTarget && !moreWrap.contains(e.relatedTarget)) setMoreOpen(false);
+      if (!moreWrap.classList.contains('is-open')) return;
+      if (e.relatedTarget) {
+        if (!moreWrap.contains(e.relatedTarget)) setMoreOpen(false);
+        return;
+      }
+      // 주소창·창 밖으로 초점이 나간 경우: 잠시 뒤 실제 초점 위치로 판단
+      setTimeout(function() {
+        var a = document.activeElement;
+        if (moreWrap.classList.contains('is-open') && a && a !== document.body && !moreWrap.contains(a)) setMoreOpen(false);
+        if (moreWrap.classList.contains('is-open') && !document.hasFocus()) setMoreOpen(false);
+      }, 0);
     });
   }
   document.addEventListener('keydown', function(e) {
@@ -43037,7 +43106,8 @@ function bindHeaderMenuEvents() {
         if (window.innerWidth <= 600) return;
         if (document.querySelector('.modal-backdrop.open, .batch-sig-overlay.open')) return;
         var act = document.activeElement;
-        if (!act || act === document.body || act === document.documentElement || (moreWrap.contains(act) && !act.checkVisibility())) {
+        var actHidden = !!act && moreWrap.contains(act) && (typeof act.checkVisibility === 'function' ? !act.checkVisibility() : !act.offsetParent);
+        if (!act || act === document.body || act === document.documentElement || actHidden) {
           try { moreBtn.focus(); } catch (err) {}
         }
       }, 0);
@@ -45136,7 +45206,8 @@ function executeAdminOverwriteFromDate(sourceDate) {
   var srcPromise = sourceDate ? getArchiveEntry(sourceDate) : findLatestArchiveForQuickStart();
   return Promise.resolve(srcPromise).then(function(srcRec) {
     if (!srcRec || !srcRec.daily) {
-      showAppToast('덮어쓸 어제(최근) 저장 일지가 없습니다.');
+      showAppToast('덮어쓸 최근 저장 일지가 없습니다. 안내를 새로 고쳤습니다.');
+      if (typeof renderEasyQuickStartBox === 'function') renderEasyQuickStartBox();
       return false;
     }
     var srcDate = srcRec.date || sourceDate;
@@ -45149,7 +45220,7 @@ function executeAdminOverwriteFromDate(sourceDate) {
       var confirmP = hasTodayData
         ? showAppConfirm(
             '오늘(' + today + ') 이미 작성된 일지가 있습니다.\n' + srcDate + ' 일지 내용(서명·사진 포함)으로 덮어쓸까요?',
-            { title: '[관리자] 어제 일지로 덮어쓰기', okText: '서명·사진 포함 덮어쓰기', danger: true }
+            { title: '[관리자] ' + formatQuickStartDateKor(srcDate) + ' 일지로 덮어쓰기', okText: '서명·사진 포함 덮어쓰기', danger: true }
           )
         : Promise.resolve(true);
       return confirmP.then(function(ok) {

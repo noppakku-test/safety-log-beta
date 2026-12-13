@@ -433,7 +433,7 @@ th {
 <h3>둘째 날부터 아침 1초 시작</h3>
 <p>어제 일지가 열려 있거나 오늘 일지가 비어 있으면 화면 맨 위에 큰 시작 버튼이 나타납니다.</p>
 <ul>
-<li><strong><code>[○월 ○일(요일) 일지 이어서 오늘 쓰기]</code></strong> (가장 크게 보이는 버튼, 버튼에 실제 날짜가 나옵니다): 가장 최근 저장된 일지의 공종·세부공종·협력업체·작업책임자·근로자 이름을 그대로 가져와 오늘 날짜로 시작하고, 곧바로 <strong><code>② 현장 기록</code></strong>(서명 받는 화면)으로 이동합니다. 맨 위에 <code>어제 공종·명단을 가져왔습니다</code> 안내 띠가 뜨며, 바뀐 공종이 있으면 띠의 <strong><code>[① 작업 고치기]</code></strong>를 누르세요. (<strong>근로자·작업책임자 서명, 그날 직접 받은 검토자 서명, 모든 사진, 불량 지적사항, <code>오늘 안전교육 함</code> 체크는 복사되지 않고 자동으로 비워집니다.</strong> 감리자 등록 서명은 기본정보에 있으므로 동의가 켜져 있으면 계속 적용됩니다.)
+<li><strong><code>[○월 ○일(요일) 일지 이어서 오늘 쓰기]</code></strong> (가장 크게 보이는 버튼, 버튼에 실제 날짜가 나옵니다): 가장 최근 저장된 일지의 공종·세부공종·협력업체·작업책임자·근로자 이름을 그대로 가져와 오늘 날짜로 시작하고, 곧바로 <strong><code>② 현장 기록</code></strong>(서명 받는 화면)으로 이동합니다. 맨 위에 <code>어제 공종·명단을 가져왔습니다</code> 안내 띠가 뜨며(오늘 안전교육이 있으면 ① 작업에서 <code>오늘 안전교육 함</code>을 켜라는 안내 포함), 바뀐 공종이 있으면 띠의 <strong><code>[① 작업 고치기]</code></strong>를 누르세요. (<strong>근로자·작업책임자 서명, 그날 직접 받은 검토자 서명, 모든 사진, 불량 지적사항, <code>오늘 안전교육 함</code> 체크는 복사되지 않고 자동으로 비워집니다.</strong> 감리자 등록 서명은 기본정보에 있으므로 동의가 켜져 있으면 계속 적용됩니다.)
 </li>
 <li><strong><code>[오늘 빈 일지로 시작]</code></strong> (작은 버튼): 어제와 공종이 완전히 다른 날, 기본정보와 기억만 유지한 채 오늘 빈 일지로 새로 시작합니다.
 </li>
@@ -507,6 +507,8 @@ th {
 </li>
 <li>알약은 <strong>이름(서명)</strong>과 <strong><code>[⋯]</code></strong> 두 칸입니다. 이름 옆 작은 글자(<code>남</code>/<code>여</code>)는 성별입니다.
 </li>
+<li>(상세 모드는 <code>오늘 참석자 명단</code> 표에서 이름·업체·직종을 바로 고치고, 지우기 버튼으로 뺍니다.)
+</li>
 <li><strong><code>[⋯]</code> 버튼:</strong> 누르면 <strong><code>성별 바꾸기</code></strong> · <strong><code>이름 고치기</code></strong> · <strong><code>명단에서 빼기</code></strong> 중에서 고르는 창이 뜹니다. (다른 날 일지로 바뀐 뒤에 고르면 실행하지 않고 다시 눌러 달라고 안내합니다.)
 </li>
 <li><strong><code>이름 고치기</code>:</strong> 이름을 고칩니다. <strong>이미 서명한 사람의 이름을 다른 사람으로 바꾸면, 앞사람 서명이 새 사람 이름에 찍히지 않도록 서명이 자동으로 비워지고 <code>다시 서명 필요</code> 표시가 뜹니다.</strong>
@@ -515,7 +517,7 @@ th {
 </li>
 </ul>
 </li>
-<li><strong>검토자 줄:</strong> 화면 맨 아래에 <strong><code>검토자</code></strong> 줄이 있습니다. 검토자 서명 적용 순서는 <strong>① <code>&#x27;검토자가 나 자신&#x27;</code> 체크 + 내 도장 등록 → ② 그날 직접 받은 검토자 서명(이름 일치) → ③ 동의된 검토자 등록 서명 → ④ 빈칸(미서명)</strong> 순입니다.
+<li><strong>검토자 줄:</strong> 화면 맨 아래에 <strong><code>검토자</code></strong> 줄이 있습니다. 감리자 이름이 비어 있으면 옆 <strong><code>[감리자 이름 넣기 →]</code></strong>로 바로 설정 칸에 갑니다. 검토자 서명 적용 순서는 <strong>① <code>&#x27;검토자가 나 자신&#x27;</code> 체크 + 내 도장 등록 → ② 그날 직접 받은 검토자 서명(이름 일치) → ③ 동의된 검토자 등록 서명 → ④ 빈칸(미서명)</strong> 순입니다.
 <ul>
 <li><strong><code>&#x27;검토자가 나 자신&#x27;</code> 주의:</strong> <strong><code>[⚙ 현장·서명 설정]</code></strong>(상세 모드)에서 <strong><code>&#x27;검토자가 나 자신&#x27;</code></strong>이 켜져 있고 내 도장이 등록되어 있으면 <strong>등록 서명보다 내 도장이 먼저 적용</strong>됩니다(<code>✓ 내 도장 자동 적용</code>). 단, <strong>감리 대상 공사는 감리자가 검토해야 하므로 <code>&#x27;검토자가 나 자신&#x27;</code>을 쓸 수 없습니다(건축공사 감리세부기준, 건축법 제25조①).</strong> <code>&#x27;검토자가 나 자신&#x27;</code>을 켰는데 내 도장이 비어 있으면 미서명으로 표시되며 연속 서명에서도 건너뛰지 않습니다.
 </li>
@@ -558,6 +560,10 @@ th {
 <ul>
 <li><strong>받기 전 점검 (맨 위):</strong> <strong>공종·업체·책임자·사람·서명·사진·검토자</strong> 7가지 중 <strong>빠진 것만</strong> <code>○ 남음</code>으로 보이고, 다 된 것은 아래 한 줄(<code>✓ 다 된 것: 공종 · 사람 …</code>)로 줄여 보입니다. 빠진 칸은 이 한 곳에서만 알려 줍니다.
 <ul>
+<li>맨 위 배지는 빠진 <strong>종류</strong> 수(<code>○가지 남음</code>)입니다. 단계 탭의 <code>· ○ 남음</code>은 그 단계의 빈칸 수라 숫자가 다를 수 있습니다.
+</li>
+<li>현장명·내 이름·날짜가 비면 맨 앞에 <strong><code>기본 정보 — 현장명 남음</code></strong>처럼 무엇이 빠졌는지 나옵니다. 지난 일지는 그날 저장된 정보로 판단하므로 <code>(그날 저장된 정보)</code>라고만 알려 주고 이동 버튼은 없습니다. 화학물질(MSDS) 교육을 켠 날에는 <code>MSDS</code> 줄도 나옵니다.
+</li>
 <li>주황 <strong><code>[첫 번째부터 채우기 →]</code></strong>를 누르면 첫 빠진 칸으로 갑니다. 각 줄 옆 <strong><code>[채우러 가기]</code></strong>로 골라 갈 수도 있습니다.
 </li>
 <li>채우러 간 화면(① 작업·② 현장 기록)에서는 화면 아래에 <strong><code>[← ③ 점검·받기로 돌아가기]</code></strong> 버튼이 떠 있습니다. 누르면 바로 돌아옵니다. (다른 날 일지를 열면 사라집니다.)
@@ -685,9 +691,9 @@ th {
 <ul>
 <li><code>① 작업</code>에서 <strong><code>오늘 안전교육 함 (처음 시작 · 신규 근로자)</code></strong> 또는 <strong><code>화학물질(MSDS) 교육 함</code></strong> 체크를 켠 공종의 근로자와 책임자만 <strong>참석자 명단</strong>과 <strong>근로자 서명 대상</strong>에 들어갑니다.
 </li>
-<li><strong>오늘 교육이 없는 공종의 근로자</strong>는 <code>② 현장 기록</code>에 <strong><code>오늘 교육 없음 · 근로자 서명 생략</code></strong>으로 표시되고 연속 서명에서 빠집니다. (서명 대상을 <strong><code>그날 일한 근로자 전원</code></strong>으로 바꾸면 <strong><code>오늘 교육 없음 · 근로자 서명 받음</code></strong>으로 바뀌고 연속 서명에 들어갑니다.) (예전에 받은 서명이 있더라도 지우지 않고 보존합니다.) 단, <strong>작업책임자 서명은 작업계획서용으로 모든 공종</strong>에서 받습니다.
+<li><strong>오늘 교육이 없는 공종의 근로자</strong>는 <code>② 현장 기록</code>에 <strong><code>오늘 교육 없음 · 근로자 서명 생략</code></strong>으로 표시되고 연속 서명에서 빠집니다. (서명 대상을 <strong><code>그날 일한 근로자 전원</code></strong>으로 바꾸면 <strong><code>오늘 교육 없음 · 근로자 서명 받음</code></strong>으로 바뀌고 연속 서명에 들어갑니다.) (예전에 받은 서명이 있더라도 지우지 않고 보존합니다. 서명 생략인 근로자 이름을 누르면 서명 창 대신 &#x27;① 작업에서 오늘 안전교육 함을 켜지 않았다&#x27;는 안내가 뜹니다.) 단, <strong>작업책임자 서명은 작업계획서용으로 모든 공종</strong>에서 받습니다.
 </li>
-<li><strong>교육 실시 공종이 0개인 날:</strong> 안전교육 일지와 참석자 명단은 출력되지 않으며(4종만 출력), <strong>TBM 일지 맨 아래의 <code>※ 참석자명단 별첨</code> 문구도 자동으로 빠집니다.</strong>
+<li><strong>교육 실시 공종이 0개인 날:</strong> 서명 대상이 기본(<code>교육한 공종만</code>)이면 안전교육 일지와 참석자 명단은 출력되지 않으며(4종만 출력), <strong>TBM 일지 맨 아래의 <code>※ 참석자명단 별첨</code> 문구도 자동으로 빠집니다.</strong> (서명 대상을 <code>그날 일한 근로자 전원</code>으로 하면 교육이 없어도 참석자 명단이 나옵니다.)
 </li>
 <li>참석자 명단 상단 교육구분은 직접 수정하지 않은 한 항상 오늘 교육 실시 공종에 맞춰 자동 갱신됩니다. 교육일지 상단 교육구분에는 선택 항목이 <strong><code>■</code></strong>, 미선택 항목이 <strong><code>□</code></strong>로 표시됩니다.
 </li>
@@ -946,7 +952,7 @@ th {
 </ul>
 <h3>3단계 · 안전일지 화면에서 불러오기</h3>
 <ul>
-<li>PC 브라우저에서 정품 주소(<code>https://noppakku.github.io/safety-log/</code>)를 연 뒤, 내려받은 백업 파일을 <strong>화면 아무 곳에나 마우스로 끌어다 놓습니다.</strong> (또는 <strong><code>[폰↔PC 옮기기]</code> → <code>[백업 파일 불러오기]</code></strong> 클릭)
+<li>PC 브라우저에서 정품 주소(<code>https://noppakku.github.io/safety-log/</code>)를 연 뒤, 내려받은 백업 파일을 <strong>화면 아무 곳에나 마우스로 끌어다 놓습니다.</strong> (또는 화면 위 <strong><code>[더보기 ▾]</code></strong>(휴대폰은 <strong><code>[☰ 메뉴]</code></strong>) 안의 <strong><code>[폰↔PC 옮기기]</code> → <code>[백업 파일 불러오기]</code></strong> 클릭)
 </li>
 <li><strong><code>백업 파일 불러오기 미리 보기</code></strong> 창에서 날짜와 겹치는 날짜(<code>이 기기 것 유지</code> / <code>백업 것 사용</code>)를 확인하고 <strong><code>[불러오기 실행]</code></strong>을 누릅니다.
 </li>
@@ -1039,7 +1045,7 @@ th {
 </li>
 <li><strong>Q2. 화면 맨 위에 노란 띠(<code>정품 주소에서 연 화면이 아닙니다</code>)가 떠요.</strong><br>예전에 내려받은 <code>안전일지.html</code> 파일이나 다른 주소로 열었을 때 뜹니다. 크롬·사파리에서 정품 주소(<strong><a href="https://noppakku.github.io/safety-log/" target="_blank" rel="noopener noreferrer">https://noppakku.github.io/safety-log/</a></strong>)를 열어 쓰시면 노란 띠가 사라지고 최신 버전과 홈 화면 앱 기능도 함께 쓸 수 있습니다.
 </li>
-<li><strong>Q3. 카톡으로 받은 백업 파일을 PC에서 더블클릭했는데 열리지 않아요.</strong><br>백업 파일(<code>.json</code> 또는 <code>.txt</code>)은 폴더에서 더블클릭해 여는 파일이 아닙니다. 크롬이나 엣지에서 <strong><a href="https://noppakku.github.io/safety-log/" target="_blank" rel="noopener noreferrer">https://noppakku.github.io/safety-log/</a></strong> 를 먼저 연 뒤, 파일을 화면에 <strong>마우스로 끌어다 놓거나 <code>[폰↔PC 옮기기]</code> → <code>[백업 파일 불러오기]</code></strong>로 열어 주세요.
+<li><strong>Q3. 카톡으로 받은 백업 파일을 PC에서 더블클릭했는데 열리지 않아요.</strong><br>백업 파일(<code>.json</code> 또는 <code>.txt</code>)은 폴더에서 더블클릭해 여는 파일이 아닙니다. 크롬이나 엣지에서 <strong><a href="https://noppakku.github.io/safety-log/" target="_blank" rel="noopener noreferrer">https://noppakku.github.io/safety-log/</a></strong> 를 먼저 연 뒤, 파일을 화면에 <strong>마우스로 끌어다 놓거나 화면 위 <code>[더보기 ▾]</code> 안의 <code>[폰↔PC 옮기기]</code> → <code>[백업 파일 불러오기]</code></strong>로 열어 주세요.
 </li>
 <li><strong>Q4. 예전에 쓰던 <code>안전일지.html</code> 파일에서 정품 주소로 바꿨더니 예전 일지가 안 보여요.</strong><br>자료가 지워진 것이 아니라 브라우저 저장 위치가 다르기 때문입니다. <strong>6장의 &#x27;예전에 쓰던 파일에서 자료 옮기기&#x27;</strong> 2단계대로 예전 파일에서 보관함 전체 백업을 받아 정품 주소에서 불러오면 그대로 복원됩니다.
 </li>
